@@ -75,5 +75,45 @@ if Setting.available_settings.key?('related_issues_default_columns')
   Setting.display_related_issues_table_headers = '1'
 end
 
-puts "IVC seed: parent ##{parent.id}, nomodule parent ##{np.id}, " \
+# e2e-phone (phone_layout.mjs): seven columns, subtasks with short, long and unbroken subjects,
+# a nested and a closed one, one assigned to a user locked since; three relations.
+phone = Project.find_by(identifier: 'e2e-phone') ||
+        Project.new(identifier: 'e2e-phone', name: 'E2E phone', description: 'Seven columns on a phone.')
+phone.is_public = true
+phone.enabled_module_names = %w[issue_tracking issue_view_columns]
+phone.trackers = Tracker.all
+phone.save!
+locked = User.find_by(login: 'phonelocked') ||
+         User.new(login: 'phonelocked', firstname: 'Locked', lastname: 'E2E', mail: 'phonelocked@example.net')
+locked.status = User::STATUS_ACTIVE
+locked.save!(validate: false)
+{ 'manager' => 'E2E full', 'reporter' => 'Reporter', 'phonelocked' => 'Reporter' }.each do |login, role|
+  user = User.find_by!(login: login)
+  next if Member.where(user_id: user.id, project_id: phone.id).exists?
+
+  Member.create!(principal: user, project: phone, roles: [Role.find_by(name: role) || Role.givable.first])
+end
+IssueViewColumns.where(project_id: phone.id).delete_all
+%w[status priority assigned_to author start_date due_date done_ratio].each_with_index do |ident, i|
+  IssueViewColumns.create!(project_id: phone.id, ident: ident, order: i + 1)
+end
+dates = { start_date: Date.today, due_date: Date.today + 14 }
+phone_parent = ivc_issue(phone, 'Phone parent')
+ivc_issue(phone, 'Short task', dates.merge(parent_issue_id: phone_parent.id, assigned_to: User.find_by(login: 'manager')))
+pump = ivc_issue(phone, 'Replace the hydraulic pump of the starboard winch after the yearly inspection found wear on the seals',
+                 dates.merge(parent_issue_id: phone_parent.id, done_ratio: 40))
+ivc_issue(phone, 'Order seals', parent_issue_id: pump.id)
+ivc_issue(phone, 'Check https://example.net/a/very/long/unbroken/path/to/a/document/that/does/not/wrap.pdf',
+          parent_issue_id: phone_parent.id, assigned_to: locked)
+closed_phone = ivc_issue(phone, 'Closed subtask', parent_issue_id: phone_parent.id)
+if (closed_status = IssueStatus.where(is_closed: true).first) && !closed_phone.closed?
+  closed_phone.status = closed_status
+  closed_phone.save!
+end
+locked.update_column(:status, User::STATUS_LOCKED)
+ivc_relate(phone_parent, ivc_issue(phone, 'Related short'), 'relates')
+ivc_relate(phone_parent, ivc_issue(phone, 'Blocked by a fairly long subject that needs two lines on a phone'), 'blocks')
+ivc_relate(phone_parent, ivc_issue(phone, 'Follow-up task', dates), 'precedes')
+
+puts "IVC seed: parent ##{parent.id}, nomodule parent ##{np.id}, phone parent ##{phone_parent.id}, " \
      "extra relation types: #{(IssueRelation::TYPES.keys - %w[relates duplicates duplicated blocks blocked precedes follows copied_to copied_from]).join(', ')}"
