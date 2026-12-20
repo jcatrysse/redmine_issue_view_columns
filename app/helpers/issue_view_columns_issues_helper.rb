@@ -10,7 +10,7 @@ module IssueViewColumnsIssuesHelper
 
     # continue here if there are fields defined
     field_values = +""
-    s = +'<table class="list issues odd-even">'
+    s = +'<table class="list issues odd-even ivc-issues">'
     headers = []
 
     if respond_to?(:check_box_tag)
@@ -38,7 +38,7 @@ module IssueViewColumnsIssuesHelper
       css << cycle(" odd", " even")
 
       field_content = content_tag("td", check_box_tag("ids[]", child.id, false, id: nil), class: "checkbox") +
-        content_tag("td", link_to_issue(child, project: (issue.project_id != child.project_id)), class: "subject", style: "width: 30%; text-align:left")
+        content_tag("td", link_to_issue(child, project: (issue.project_id != child.project_id)), class: "subject")
 
       columns_list.each do |column|
         field_content << content_tag("td", column_content(column, child), class: "#{column.css_classes}", style: "text-align:left")
@@ -77,7 +77,7 @@ module IssueViewColumnsIssuesHelper
 
     manage_relations = User.current.allowed_to?(:manage_issue_relations, issue.project)
 
-    s = +'<table class="list issues odd-even">'
+    s = +'<table class="list issues odd-even ivc-issues">'
     headers = []
 
     if respond_to?(:check_box_tag)
@@ -120,7 +120,7 @@ module IssueViewColumnsIssuesHelper
                                           class: "icon-only icon-link-break") : +""
 
         field_content = content_tag("td", check_box_tag("ids[]", other_issue.id, false, id: nil), class: "checkbox") +
-          content_tag("td", relation.to_s(@issue) { |other| link_to_issue(other, project: Setting.cross_project_issue_relations?) }.html_safe, class: "subject", style: "width: 30%; text-align:left")
+          content_tag("td", relation.to_s(@issue) { |other| link_to_issue(other, project: Setting.cross_project_issue_relations?) }.html_safe, class: "subject")
 
         columns_list.each do |column|
           field_content << content_tag("td", column_content(column, other_issue), class: "#{column.css_classes}", style: "text-align:left")

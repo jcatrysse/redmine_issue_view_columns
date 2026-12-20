@@ -1,5 +1,8 @@
 # Changelog
 
+# Unreleased
+- Fixed: below 900px the subtask and related issue tables use Redmine's responsive layout (full-width subject, no checkbox column), and their first row is no longer hidden.
+
 # 2.1.0 - 2026-10-06 - Jan Catrysse
 - Redmine 7.0 support: context menu helper on ContextMenus::IssuesController, "Remove relation" label and SVG icons, column selector layout of Redmine 6+.
 - Security: the project settings actions (columns, limit, grouping, relation types) now require the "Manage issue view columns" permission.

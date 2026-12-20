@@ -161,6 +161,20 @@ class IssueViewColumnsIssuePageTest < Redmine::ControllerTest
     assert_select "#issue_tree a.icon-link-break", 0
   end
 
+  # an inline width beat core's phone layout; the plugin's stylesheet sets it for desktops only
+  def test_subject_cells_have_no_inline_width
+    Issue.generate!(project: @project, parent_issue_id: @issue.id)
+    @request.session[:user_id] = 1
+
+    get :show, params: { id: @issue.id }
+
+    assert_response :success
+    assert_select "#issue_tree table.ivc-issues tr.issue td.subject", 1
+    assert_select "#relations table.ivc-issues tr.issue td.subject", 1
+    assert_select "#issue_tree td.subject[style]", 0
+    assert_select "#relations td.subject[style]", 0
+  end
+
   def test_table_headers_follow_the_core_setting
     Issue.generate!(project: @project, parent_issue_id: @issue.id)
     @request.session[:user_id] = 1

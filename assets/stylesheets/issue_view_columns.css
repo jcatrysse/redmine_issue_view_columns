@@ -5,9 +5,25 @@
     width: 250px !important;
 }
 
-#issue_tree td.checkbox,
-#relations td.checkbox {
-    display: table-cell !important;
+/* Desktop: core hides the checkbox cells, the plugin shows them under its "check all" header.
+   Below 900px core's responsive.css stacks the cells and needs the full subject width. */
+@media screen and (min-width: 900px) {
+    #issue_tree td.checkbox,
+    #relations td.checkbox {
+        display: table-cell !important;
+    }
+
+    #issue_tree table.ivc-issues .issue > td.subject,
+    #relations table.ivc-issues .issue > td.subject {
+        width: 30%;
+    }
+}
+
+@media screen and (max-width: 899px) {
+    #issue_tree th.checkbox,
+    #relations th.checkbox {
+        display: none;
+    }
 }
 
 .ivc-relations-wrapper .ivc-hidden {
@@ -22,12 +38,6 @@
     background: #f5f5f5;
     font-weight: bold;
     text-align: left;
-}
-
-@media screen and (max-width: 799px) {
-    table.list.issues>tbody>tr:first-child {
-        display: none;
-    }
 }
 
 .ivc-hidden { display: none; }
