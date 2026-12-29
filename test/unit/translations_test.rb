@@ -1,0 +1,33 @@
+# frozen_string_literal: true
+
+require File.expand_path('../test_helper', __dir__)
+
+# Texts that were still English
+class TranslationsTest < ActiveSupport::TestCase
+  TEXTS = {
+    'fr' => {
+      'label_issue_view_columns_relation_types' => 'Types de relation',
+      'label_issue_view_columns_relation_types_tab' => 'Types de relation',
+      'label_issue_view_columns_project_relation_types' => 'Types de relation supplémentaires par projet',
+      'label_issue_view_columns_all_relations' => 'Toutes les relations'
+    },
+    'de' => {
+      'label_issue_view_columns_group_relations_by_type' => 'Verknüpfte Tickets nach Beziehungstyp gruppieren',
+      'label_issue_view_columns_relation_types' => 'Beziehungstypen',
+      'label_issue_view_columns_relation_types_tab' => 'Beziehungstypen',
+      'label_issue_view_columns_project_relation_types' => 'Zusätzliche Beziehungstypen pro Projekt'
+    },
+    'es' => {
+      'label_issue_view_columns_relation_types' => 'Tipos de relación',
+      'label_issue_view_columns_relation_types_tab' => 'Tipos de relación',
+      'label_issue_view_columns_project_relation_types' => 'Tipos de relación adicionales por proyecto',
+      'label_issue_view_columns_all_relations' => 'Todas las relaciones'
+    }
+  }.freeze
+
+  TEXTS.each do |locale, texts|
+    define_method("test_#{locale}_texts_are_translated") do
+      texts.each { |key, text| assert_equal text, ::I18n.t(key, locale: locale), key }
+    end
+  end
+end
