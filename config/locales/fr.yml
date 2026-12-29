@@ -20,3 +20,5 @@ fr:
   label_relates_to_technical: "Lié à (technique)"
   label_issue_view_columns_core_columns_html: "Les sous-tâches et les tâches liées utilisent les colonnes définies dans %{link}."
   label_issue_view_columns_relations_not_created: "Aucune relation n'a été créée : %{errors}"
+  permission_manage_issue_view_columns: Gérer les colonnes des demandes
+  project_module_issue_view_columns: Colonnes des demandes

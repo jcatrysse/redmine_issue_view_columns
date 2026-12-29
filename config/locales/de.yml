@@ -20,3 +20,5 @@ de:
   label_relates_to_technical: Beziehung mit (technisch)
   label_issue_view_columns_core_columns_html: "Teilaufgaben und verwandte Themen verwenden die Spalten aus %{link}."
   label_issue_view_columns_relations_not_created: "Es wurde keine Beziehung angelegt: %{errors}"
+  permission_manage_issue_view_columns: Ausgabespalten verwalten
+  project_module_issue_view_columns: Ausgabespalten

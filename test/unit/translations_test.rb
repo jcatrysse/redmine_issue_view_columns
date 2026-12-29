@@ -30,4 +30,22 @@ class TranslationsTest < ActiveSupport::TestCase
       texts.each { |key, text| assert_equal text, ::I18n.t(key, locale: locale), key }
     end
   end
+
+  def test_the_module_and_its_permissions_have_a_text
+    assert_empty %w[permission_manage_issue_view_columns project_module_issue_view_columns] - texts('en').keys
+  end
+
+  private
+
+  # Every text of this plugin in one language: { 'label_x' => 'X', 'label_y.one' => 'Y' }
+  def texts(locale)
+    flatten(YAML.load_file(File.expand_path("../../config/locales/#{locale}.yml", __dir__))[locale])
+  end
+
+  def flatten(tree, prefix = nil)
+    tree.each_with_object({}) do |(key, value), all|
+      path = [prefix, key].compact.join('.')
+      value.is_a?(Hash) ? all.merge!(flatten(value, path)) : all[path] = value.to_s
+    end
+  end
 end
