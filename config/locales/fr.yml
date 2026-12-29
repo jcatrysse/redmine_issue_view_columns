@@ -1,14 +1,14 @@
 fr:
-  label_select_columns: "Sélectionner les colonnes pour les sous-tâches et les tâches liées"
-  issue_view_columns_settings: "Colonnes des tâches"
+  label_select_columns: Sélectionner les colonnes pour les sous-tâches et les demandes liées
+  issue_view_columns_settings: Colonnes des demandes
   label_issue_columns_created_sucessfully: "Colonnes mises à jour avec succès"
   label_actions: "Action"
-  label_issue_view_columns_relations_limit: "Nombre maximal de tâches liées à afficher"
-  label_issue_view_columns_relations_limit_hint: "Laissez vide ou mettez 0 pour afficher toutes les tâches liées."
-  label_issue_view_columns_show_more_relations: "Afficher toutes les tâches liées"
-  label_issue_view_columns_show_less_relations: "Afficher moins de tâches liées"
-  label_issue_view_columns_group_relations_by_type: "Regrouper les tâches liées par type de relation"
-  label_issue_view_columns_group_relations_by_type_hint: "Ajoute une ligne d’en-tête pour chaque type de relation dans le tableau des tâches liées."
+  label_issue_view_columns_relations_limit: Nombre maximal de demandes liées à afficher
+  label_issue_view_columns_relations_limit_hint: Laissez vide ou mettez 0 pour afficher toutes les demandes liées.
+  label_issue_view_columns_show_more_relations: Afficher toutes les demandes liées
+  label_issue_view_columns_show_less_relations: Afficher moins de demandes liées
+  label_issue_view_columns_group_relations_by_type: Regrouper les demandes liées par type de relation
+  label_issue_view_columns_group_relations_by_type_hint: Ajoute une ligne d’en-tête pour chaque type de relation dans le tableau des demandes liées.
   label_issue_view_columns_relation_types: Types de relation
   label_issue_view_columns_relation_types_tab: Types de relation
   label_issue_view_columns_relation_types_hint: Seuls les types de relation supplémentaires peuvent être configurés ici. Laissez vide pour masquer les types de relation supplémentaires.
@@ -18,7 +18,7 @@ fr:
   label_issue_view_columns_all_relations_hint: « Toutes les relations » remplace les sélections individuelles de la ligne.
   label_relates_to_business: "Lié à (métier)"
   label_relates_to_technical: "Lié à (technique)"
-  label_issue_view_columns_core_columns_html: "Les sous-tâches et les tâches liées utilisent les colonnes définies dans %{link}."
+  label_issue_view_columns_core_columns_html: Les sous-tâches et les demandes liées utilisent les colonnes définies dans %{link}.
   label_issue_view_columns_relations_not_created: "Aucune relation n'a été créée : %{errors}"
   permission_manage_issue_view_columns: Gérer les colonnes des demandes
   project_module_issue_view_columns: Colonnes des demandes

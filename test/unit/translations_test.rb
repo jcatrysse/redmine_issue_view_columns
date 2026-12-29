@@ -4,6 +4,13 @@ require File.expand_path('../test_helper', __dir__)
 
 # Texts that were still English
 class TranslationsTest < ActiveSupport::TestCase
+  # Words that are not the term of Redmine, or not the term the other texts use
+  OTHER_WORDS = {
+    'nl' => /\btaken\b|taakkolom/i,
+    'fr' => /(?<!sous-)tâches\b/i,
+    'de' => /Teilaufgaben|Themen/,
+    'es' => /(?<!sub)tareas\b/i
+  }.freeze
   TEXTS = {
     'fr' => {
       'label_issue_view_columns_relation_types' => 'Types de relation',
@@ -33,6 +40,12 @@ class TranslationsTest < ActiveSupport::TestCase
 
   def test_the_module_and_its_permissions_have_a_text
     assert_empty %w[permission_manage_issue_view_columns project_module_issue_view_columns] - texts('en').keys
+  end
+
+  OTHER_WORDS.each do |locale, words|
+    define_method("test_#{locale}_uses_one_word_for_every_term") do
+      assert_empty texts(locale).select { |_, text| text.match?(words) }
+    end
   end
 
   private

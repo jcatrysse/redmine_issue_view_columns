@@ -1,14 +1,14 @@
 nl:
-  label_select_columns: "Selecteer kolommen voor subtaken en gerelateerde taken"
-  issue_view_columns_settings: "Taakkolommen"
+  label_select_columns: Selecteer kolommen voor subtaken en gerelateerde issues
+  issue_view_columns_settings: Issuekolommen
   label_issue_columns_created_sucessfully: "Kolommen succesvol bijgewerkt"
   label_actions: "Actie"
-  label_issue_view_columns_relations_limit: "Maximum aantal gerelateerde taken om te tonen"
-  label_issue_view_columns_relations_limit_hint: "Laat leeg of zet op 0 om alle gerelateerde taken te tonen."
-  label_issue_view_columns_show_more_relations: "Toon alle gerelateerde taken"
-  label_issue_view_columns_show_less_relations: "Toon minder gerelateerde taken"
-  label_issue_view_columns_group_relations_by_type: "Groepeer gerelateerde taken per relatietype"
-  label_issue_view_columns_group_relations_by_type_hint: "Voegt een koprij toe voor elk relatietype in de tabel met gerelateerde taken."
+  label_issue_view_columns_relations_limit: Maximum aantal gerelateerde issues om te tonen
+  label_issue_view_columns_relations_limit_hint: Laat leeg of zet op 0 om alle gerelateerde issues te tonen.
+  label_issue_view_columns_show_more_relations: Toon alle gerelateerde issues
+  label_issue_view_columns_show_less_relations: Toon minder gerelateerde issues
+  label_issue_view_columns_group_relations_by_type: Groepeer gerelateerde issues per relatietype
+  label_issue_view_columns_group_relations_by_type_hint: Voegt een koprij toe voor elk relatietype in de tabel met gerelateerde issues.
   label_issue_view_columns_relation_types: "Relatietypes"
   label_issue_view_columns_relation_types_tab: "Relatietypes"
   label_issue_view_columns_relation_types_hint: "Enkel extra relatietypes kunnen hier ingesteld worden. Laat leeg om extra relatietypes te verbergen."
@@ -18,7 +18,7 @@ nl:
   label_issue_view_columns_all_relations_hint: "Alle relaties overschrijft de individuele selecties in de rij."
   label_relates_to_business: "Gerelateerd aan (business)"
   label_relates_to_technical: "Gerelateerd aan (technisch)"
-  label_issue_view_columns_core_columns_html: "Subtaken en gerelateerde taken gebruiken de kolommen uit %{link}."
+  label_issue_view_columns_core_columns_html: Subtaken en gerelateerde issues gebruiken de kolommen uit %{link}.
   label_issue_view_columns_relations_not_created: "Er is geen relatie aangemaakt: %{errors}"
   permission_manage_issue_view_columns: Issuekolommen beheren
   project_module_issue_view_columns: Issuekolommen

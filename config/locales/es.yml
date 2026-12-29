@@ -1,14 +1,14 @@
 es:
-  label_select_columns: "Seleccionar columnas para subtareas y tareas relacionadas"
-  issue_view_columns_settings: "Columnas de tareas"
+  label_select_columns: Seleccionar columnas para subtareas y peticiones relacionadas
+  issue_view_columns_settings: Columnas de peticiones
   label_issue_columns_created_sucessfully: "Columnas actualizadas correctamente"
   label_actions: "Acción"
-  label_issue_view_columns_relations_limit: "Máximo de tareas relacionadas para mostrar"
-  label_issue_view_columns_relations_limit_hint: "Deje vacío o 0 para mostrar todas las tareas relacionadas."
-  label_issue_view_columns_show_more_relations: "Mostrar todas las tareas relacionadas"
-  label_issue_view_columns_show_less_relations: "Mostrar menos tareas relacionadas"
-  label_issue_view_columns_group_relations_by_type: "Agrupar tareas relacionadas por tipo de relación"
-  label_issue_view_columns_group_relations_by_type_hint: "Añade una fila de encabezado para cada tipo de relación en la tabla de tareas relacionadas."
+  label_issue_view_columns_relations_limit: Máximo de peticiones relacionadas para mostrar
+  label_issue_view_columns_relations_limit_hint: Deje vacío o 0 para mostrar todas las peticiones relacionadas.
+  label_issue_view_columns_show_more_relations: Mostrar todas las peticiones relacionadas
+  label_issue_view_columns_show_less_relations: Mostrar menos peticiones relacionadas
+  label_issue_view_columns_group_relations_by_type: Agrupar peticiones relacionadas por tipo de relación
+  label_issue_view_columns_group_relations_by_type_hint: Añade una fila de encabezado para cada tipo de relación en la tabla de peticiones relacionadas.
   label_issue_view_columns_relation_types: Tipos de relación
   label_issue_view_columns_relation_types_tab: Tipos de relación
   label_issue_view_columns_relation_types_hint: Aquí solo se pueden configurar tipos de relación adicionales. Deje vacío para ocultar los tipos de relación adicionales.
@@ -18,7 +18,7 @@ es:
   label_issue_view_columns_all_relations_hint: '"Todas las relaciones" anula las selecciones individuales de la fila.'
   label_relates_to_business: "Relacionado con (negocio)"
   label_relates_to_technical: "Relacionado con (técnico)"
-  label_issue_view_columns_core_columns_html: "Las subtareas y tareas relacionadas usan las columnas definidas en %{link}."
+  label_issue_view_columns_core_columns_html: Las subtareas y peticiones relacionadas usan las columnas definidas en %{link}.
   label_issue_view_columns_relations_not_created: "No se creó ninguna relación: %{errors}"
   permission_manage_issue_view_columns: Administrar columnas de peticiones
   project_module_issue_view_columns: Columnas de peticiones

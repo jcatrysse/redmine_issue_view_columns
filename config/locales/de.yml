@@ -1,5 +1,5 @@
 de:
-  label_select_columns: "Spalten für Teilaufgaben und verwandte Themen auswählen"
+  label_select_columns: Spalten für untergeordnete und verknüpfte Tickets auswählen
   issue_view_columns_settings: "Ausgabespalten"
   label_issue_columns_created_sucessfully: "Spalten erfolgreich aktualisiert"
   label_actions: "Aktion"
@@ -18,7 +18,7 @@ de:
   label_issue_view_columns_all_relations_hint: '"Alle Beziehungen" überschreibt die einzelnen Auswahlen in der Zeile.'
   label_relates_to_business: Beziehung mit (geschäftlich)
   label_relates_to_technical: Beziehung mit (technisch)
-  label_issue_view_columns_core_columns_html: "Teilaufgaben und verwandte Themen verwenden die Spalten aus %{link}."
+  label_issue_view_columns_core_columns_html: Untergeordnete und verknüpfte Tickets verwenden die Spalten aus %{link}.
   label_issue_view_columns_relations_not_created: "Es wurde keine Beziehung angelegt: %{errors}"
   permission_manage_issue_view_columns: Ausgabespalten verwalten
   project_module_issue_view_columns: Ausgabespalten
