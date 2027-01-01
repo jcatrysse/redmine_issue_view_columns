@@ -50,6 +50,18 @@ class IssueViewColumnsContextMenuTest < Redmine::ControllerTest
     assert_select "a[href^=?][data-method=post]", "/issue_view_columns/relations", 0
   end
 
+  def test_context_menu_is_the_same_with_a_relation_that_the_user_may_not_see
+    get_context_menu [@issue_one.id, @issue_two.id]
+    without = css_select("a[href*='/issue_view_columns/relations']").map(&:to_s)
+
+    IssueRelation.create!(issue_from: @issue_one, issue_to: @issue_two, relation_type: IssueRelation::TYPE_RELATES)
+    IssueRelation.any_instance.stubs(:visible?).returns(false)
+    get_context_menu [@issue_one.id, @issue_two.id]
+
+    assert_equal 1, without.size
+    assert_equal without, css_select("a[href*='/issue_view_columns/relations']").map(&:to_s)
+  end
+
   private
 
   def get_context_menu(ids)
