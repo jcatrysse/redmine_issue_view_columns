@@ -5,6 +5,13 @@
     width: 250px !important;
 }
 
+/* The script turns both sections into a scroll box, where the margin of the title
+   no longer falls together with the line above it: the title stays level with "Add". */
+#issue_tree.autoscroll > p,
+#relations.autoscroll > p {
+    margin-top: 0;
+}
+
 /* Desktop: core hides the checkbox cells, the plugin shows them under its "check all" header.
    Below 900px core's responsive.css stacks the cells and needs the full subject width. */
 @media screen and (min-width: 900px) {

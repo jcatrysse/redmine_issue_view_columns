@@ -1,6 +1,7 @@
 # Changelog
 
 # Unreleased
+- Fixed: the titles "Subtasks" and "Related issues" stand level with their "Add" link, as in Redmine.
 - Fixed: below 900px the subtask and related issue tables use Redmine's responsive layout (full-width subject, no checkbox column), and their first row is no longer hidden.
 
 # 2.1.0 - 2026-10-06 - Jan Catrysse
