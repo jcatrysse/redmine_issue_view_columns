@@ -27,15 +27,7 @@ module IssueViewColumnsContextMenuHelper
     return false if issues.blank? || issues.size < 2
     return false unless issues.all? { |issue| User.current.allowed_to?(:manage_issue_relations, issue.project) }
 
-    issue_ids = issues.map(&:id)
-    existing_pairs = IssueRelation.where(
-      issue_from_id: issue_ids,
-      issue_to_id: issue_ids,
-      relation_type: IssueRelation::TYPE_RELATES
-    ).pluck(:issue_from_id, :issue_to_id).each_with_object({}) do |pair, memo|
-      memo[pair.sort] = true
-    end
-
+    existing_pairs = RedmineIssueViewColumns::RelationTypes.related_pairs(issues)
     missing_pairs = issues.combination(2).filter_map do |issue_from, issue_to|
       pair = [issue_from.id, issue_to.id].sort
       next if existing_pairs[pair]

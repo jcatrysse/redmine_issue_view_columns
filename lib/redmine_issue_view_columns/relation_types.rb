@@ -21,6 +21,14 @@ module RedmineIssueViewColumns
         (@base_types || IssueRelation::TYPES).keys
       end
 
+      # The pairs of these issues with a relation "relates" that the user may see
+      def related_pairs(issues)
+        ids = issues.map(&:id)
+        relations = IssueRelation.where(issue_from_id: ids, issue_to_id: ids, relation_type: IssueRelation::TYPE_RELATES)
+                                 .preload(issue_from: :project, issue_to: :project)
+        relations.select(&:visible?).to_h { |relation| [[relation.issue_from_id, relation.issue_to_id].sort, true] }
+      end
+
       def sort_key(relation_type)
         type = IssueRelation::TYPES[relation_type] || {}
         return [1, type[:ivc_order_index]] if type[:ivc_order_index]

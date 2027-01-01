@@ -5,15 +5,7 @@ class IssueViewColumnsRelationsController < ApplicationController
   before_action :find_relation, only: :destroy
 
   def create
-    issue_ids = @issues.map(&:id)
-    existing_pairs = IssueRelation.where(
-      issue_from_id: issue_ids,
-      issue_to_id: issue_ids,
-      relation_type: IssueRelation::TYPE_RELATES
-    ).pluck(:issue_from_id, :issue_to_id).each_with_object({}) do |pair, memo|
-      memo[pair.sort] = true
-    end
-
+    existing_pairs = RedmineIssueViewColumns::RelationTypes.related_pairs(@issues)
     unsaved_relation = nil
 
     # all or nothing: the context menu only checks the cheap rules, so a pair can still fail here
@@ -22,11 +14,8 @@ class IssueViewColumnsRelationsController < ApplicationController
         pair = [issue_from.id, issue_to.id].sort
         next if existing_pairs[pair]
 
-        relation = IssueRelation.new(
-          issue_from: issue_from,
-          issue_to: issue_to,
-          relation_type: IssueRelation::TYPE_RELATES
-        )
+        relation = IssueRelation.new(issue_from: issue_from, issue_to: issue_to)
+        relation.safe_attributes = { 'relation_type' => IssueRelation::TYPE_RELATES }
         relation.init_journals(User.current)
 
         begin
